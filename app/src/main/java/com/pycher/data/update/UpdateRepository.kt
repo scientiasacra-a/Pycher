@@ -261,7 +261,7 @@ class UpdateRepository(private val appContext: Context) {
         host == "github.com" || host == "objects.githubusercontent.com" || host.endsWith(".githubusercontent.com")
 
     private companion object {
-        const val REPO = "deudoxue/pycher" // owner/repo whose Releases feed the updater
+        const val REPO = "scientiasacra-a/Pycher" // owner/repo whose Releases feed the updater
         const val CHECK_THROTTLE_MS = 10L * 60 * 1000 // auto-check at most every 10 min (60 unauth calls/hr/IP cap)
         const val UPDATE_DIR = "updates"
         const val APK_FILE = "pycher-update.apk"

@@ -58,7 +58,7 @@ import com.pycher.ui.components.HubRow
 import com.pycher.ui.components.PycherTopBar
 import com.pycher.ui.theme.FhText
 
-private const val RELEASES_URL = "https://github.com/deudoxue/pycher/releases"
+private const val RELEASES_URL = "https://github.com/scientiasacra-a/Pycher/releases"
 
 /**
  * The About screen — a pushed detail page (back arrow → brand mark → info rows), styled after a clean library-app

@@ -1,10 +1,10 @@
 # Pycher
 
-[![Download APK](https://img.shields.io/badge/Download-APK-000000?style=for-the-badge&logo=android&logoColor=white)](https://github.com/deudoxue/pycher/releases/latest)
+[![Download APK](https://img.shields.io/badge/Download-APK-000000?style=for-the-badge&logo=android&logoColor=white)](https://github.com/scientiasacra-a/Pycher/releases/latest)
 
-[![Latest release](https://img.shields.io/github/v/release/deudoxue/pycher?sort=semver&label=release&color=000000)](https://github.com/deudoxue/pycher/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/deudoxue/pycher/total?label=downloads&color=000000)](https://github.com/deudoxue/pycher/releases)
-[![Android](https://img.shields.io/badge/Android-8.0%2B-000000?logo=android&logoColor=white)](https://github.com/deudoxue/pycher/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/scientiasacra-a/Pycher?sort=semver&label=release&color=000000)](https://github.com/scientiasacra-a/Pycher/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/scientiasacra-a/Pycher/total?label=downloads&color=000000)](https://github.com/scientiasacra-a/Pycher/releases)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-000000?logo=android&logoColor=white)](https://github.com/scientiasacra-a/Pycher/releases/latest)
 
 **Pycher is a non-custodial Android wallet and NFT minting tool for Ethereum, Base, and Robinhood Chain.**
 Resolve an OpenSea collection, review the on-chain mint details, and submit from one or more wallets.
