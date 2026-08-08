@@ -1,0 +1,12 @@
+# Manual baseline profile — AOT-compiles the app's OWN hot paths at install time (via the bundled
+# androidx.profileinstaller), so screens like Mint are smooth on first use instead of JIT-warming up.
+#
+# This matters most right after an app UPDATE: each install resets ART's JIT optimization, so without a
+# baseline profile every update drops the app back to the cold/janky state. The library AARs (Compose,
+# AndroidX) ship their own profiles, but NOTHING covered our own com.pycher.** classes until this file.
+#
+# Format: HSPL<class>-><method>(<params>)<ret>  with ** wildcards. H=hot S=startup P=post-startup.
+# Broad on purpose — the app is small, so AOT-compiling all of our code is cheap and keeps every screen smooth.
+HSPLcom/pycher/**->**(**)**
+SPLcom/pycher/**->**(**)**
+Lcom/pycher/**

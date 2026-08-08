@@ -1,0 +1,29 @@
+*.iml
+.gradle/
+.kotlin/
+/local.properties
+.env
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+app/build/
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+
+# Rust backend build output + published release APKs (served by the in-app updater, not source).
+/backend/target/
+/backend/releases/
+
+# Release signing — NEVER commit the keystore or its passwords (a leak = anyone can sign a trojanized update).
+/keystore.properties
+*.jks
+*.keystore
+
+# IDE project files (Android Studio) — not source.
+/.idea/

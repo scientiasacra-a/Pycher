@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- JSON-RPC to the chain, CoinGecko prices, the OpenSea lookup, and the GitHub update check are all
+         outbound HTTPS. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Lets the in-app self-updater hand a downloaded APK to the system installer (the user still confirms
+         each install + must allow "install unknown apps" for Pycher once). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Keeps the process alive while a mint / post-mint NFT auto-forward is finishing, so leaving the app
+         doesn't kill an in-flight transfer (see TaskRunnerService). POST_NOTIFICATIONS lets its status
+         notification show on Android 13+ (the service still runs if it's not granted). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+      allowBackup is OFF: the wallet stores an AES-GCM-encrypted seed-phrase blob in DataStore.
+      The Keystore key that decrypts it is device-bound and never leaves the device, but disabling
+      backup keeps the ciphertext blob out of adb/auto-backup too (defense in depth). The seed
+      phrase the user writes down on creation is the only recoverable backup.
+
+      Cleartext traffic is DISALLOWED via @xml/network_security_config — every endpoint is https://.
+    -->
+    <application
+        android:name=".PycherApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:theme="@style/Theme.Pycher">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Pycher">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Foreground service that protects an in-flight mint / NFT-forward from being killed when the app is
+             backgrounded. dataSync type = it's finishing a network transfer. Not exported (started only internally). -->
+        <service
+            android:name=".TaskRunnerService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Shares the downloaded update APK (in cacheDir/updates) with the system installer via content://. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

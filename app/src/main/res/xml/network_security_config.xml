@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Release (production) network policy: ENCRYPTED traffic only. The backend (SERVER_URL), the RPC endpoints,
+  OpenSea, CoinGecko and the WebSocket are all https://. Cleartext is permitted ONLY for localhost / the
+  emulator host (harmless). The debug build overrides this (app/src/debug/res/xml/network_security_config.xml)
+  to permit cleartext to a self-hosted LAN backend over http:// during development.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+        <domain includeSubdomains="true">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

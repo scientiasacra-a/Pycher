@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider paths for the in-app self-updater: only the dedicated cacheDir/updates/ subdir is
+     shareable, so nothing else in the cache is ever exposable through the provider. -->
+<paths>
+    <cache-path name="updates" path="updates/" />
+</paths>

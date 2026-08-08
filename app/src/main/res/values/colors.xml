@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launcher-icon background (Direction B icon). GitHub classic #24292E · gravity surface #161B22 · base #0D1117 -->
+    <color name="ic_launcher_background">#24292E</color>
+    <color name="window_background">#FBFBFE</color>
+</resources>
