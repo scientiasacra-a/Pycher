@@ -68,12 +68,19 @@ class NftForwarder(private val tx: TxEngine) {
                     // effectiveNonce INSIDE the async: the HWM is consulted right after the pending read lands, not
                     // after the slowest sibling — so a just-expiring HWM TTL can't slip a stale pending nonce through.
                     val n = async { tx.effectiveNonce(tx.readPendingNonce(clients, from), chain.chainId, from) }
-                    val g = async { tx.bufferedGasPrice(tx.readGasPrice(clients), SEND_FEE_BUFFER_TENTHS) }
+                    // Same chain-aware quote as [TxEngine.sendEth]: Robinhood's all-in quote needs no buffer.
+                    val g = async { tx.transactionGasPrice(chain, tx.readGasPrice(clients)) }
                     val e = async { tx.estimateGasOr(clients, from, nftContract, BigInteger.ZERO, erc721SafeTransferCalldata(from, dest, tokenIds.first()), NFT_TRANSFER_GAS_FALLBACK) }
                     Triple(n.await(), g.await(), e.await())
                 }
                 var nonce = startNonce
-                val l1 = if (chain.usesEip1559) tx.l1Fees(clients, gasPrice) else null
+                // EIP-1559 fee caps for the forward tx. Robinhood (Arbitrum) headers carry NO baseFeePerGas — its
+                // all-in gas quote IS the cap and it ignores tips — so skip the L1 fee read there (same rule as
+                // [TxEngine.transactionEip1559Fees]); Ethereum keeps the shared base-fee/tip policy.
+                val l1 = if (chain.usesEip1559) {
+                    if (chain == Chain.ROBINHOOD) Triple(BigInteger.ZERO, BigInteger.ZERO, gasPrice)
+                    else tx.l1Fees(clients, gasPrice)
+                } else null
                 com.pycher.CrashLogger.breadcrumb("fwd.minter: locked, nonce=$nonce gasLimit=$gasLimit; broadcasting ${tokenIds.size}")
                 for (tokenId in tokenIds) {
                     val data = erc721SafeTransferCalldata(from, dest, tokenId)

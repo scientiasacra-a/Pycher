@@ -68,7 +68,7 @@ private val L1_MIN_TIP_WEI = BigInteger.valueOf(100_000_000L)
 internal fun mintGasPrice(chain: Chain, gasPrice: BigInteger): BigInteger =
     if (chain == Chain.ROBINHOOD) gasPrice else gasPrice.multiply(BigInteger.valueOf(SEND_FEE_BUFFER_TENTHS)).divide(BigInteger.TEN)
 
-/** Arbitrum's estimate already includes Robinhood's L1 data component; don't add generic limit headroom there. */
+/** Robinhood's estimate already includes its L1 data component; don't add generic limit headroom there. */
 internal fun mintGasLimit(chain: Chain, estimated: BigInteger): BigInteger =
     if (chain == Chain.ROBINHOOD) estimated else estimated.multiply(BigInteger.valueOf(125)).divide(BigInteger.valueOf(100))
 /** Pure gas-price policy shared by multisender tests and ordinary transaction assembly. */
